@@ -12,13 +12,7 @@ import (
 )
 
 func init() {
-
-	ctx := context.Background()
-	err := dispatcher.RegisterDispatcher(ctx, "pubsub", NewPubSubDispatcher)
-
-	if err != nil {
-		panic(err)
-	}
+	dispatcher.MustRegisterDispatcher(context.Background(), "pubsub", NewPubSubDispatcher)
 }
 
 // PubSubDispatcher implements the `webhookd.WebhookDispatcher` interface for dispatching messages to a Redis PubSub channel.
